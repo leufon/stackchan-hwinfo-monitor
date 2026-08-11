@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 LYWSD03MMC 小米蓝牙温湿度计 → MQTT
-连接设备，订阅 notify 读取温度/湿度/电池，发布到 N1 MQTT 服务器
+连接设备，订阅 notify 读取温度/湿度/电池，发布到 MQTT broker
 """
 
 import asyncio
@@ -11,7 +11,8 @@ from datetime import datetime
 
 # 使用 Python 3.10（已装 bleak）
 import subprocess
-PY310 = r"C:\Users\Yellow\AppData\Local\Programs\Python\Python310\python.exe"
+# ⚠️ 部署前请改为你的 Python 3.10 路径
+PY310 = r"C:\path\to\Python310\python.exe"
 import os
 if sys.executable.lower() != PY310.lower():
     os.execv(PY310, [PY310] + sys.argv)
@@ -20,8 +21,9 @@ from bleak import BleakScanner, BleakClient
 import paho.mqtt.client as mqtt
 
 # ============ 配置 ============
-DEVICE_ADDR = "A4:C1:38:A8:19:D5"
-MQTT_HOST = "192.168.68.160"  # N1 IP
+# ⚠️ 请改为你的设备地址
+DEVICE_ADDR = "AA:BB:CC:DD:EE:FF"
+MQTT_HOST = "192.168.1.100"  # ⚠️ 请改为你的 MQTT broker IP
 MQTT_PORT = 1883
 MQTT_TOPIC = "home/lywsd03mmc"
 INTERVAL = 300  # 每5分钟读一次

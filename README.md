@@ -10,9 +10,9 @@
 
 ```
 ┌─────────────┐   Shared Memory    ┌──────────────────┐   MQTT   ┌─────────────────────┐
-│  HWiNFO64   │ ─────────────────▶ │  hwinfo_mqtt_     │ ───────▶ │  N1 Mosquitto Broker │
-│  (GPD Win   │   Global\HWiNFO_   │  bridge.py        │  1883    │  192.168.68.160      │
-│   Mini)     │   SENS_SM2         │  (每3秒读一次)    │          └──────────┬──────────┘
+│  HWiNFO64   │ ─────────────────▶ │  hwinfo_mqtt_     │ ───────▶ │  MQTT Broker │
+│  (Windows  │   Global\HWiNFO_   │  bridge.py        │  1883    │  192.168.1.100       │
+│   PC)      │   SENS_SM2         │  (每3秒读一次)    │          └──────────┬──────────┘
 └─────────────┘                    └──────────────────┘                     │ subscribe
                                                                              ▼
                                                                     ┌─────────────────────┐
@@ -22,7 +22,7 @@
 ```
 
 1. **PC 端（数据采集）**：`hwinfo_mqtt_bridge.py` 直接读 HWiNFO64 的共享内存（Shared Memory v2），提取 CPU 温度/使用率/功耗、GPU 温度/频率/功耗、内存、显存，每 3 秒发布到 MQTT topic `hwinfo/data`
-2. **MQTT Broker（消息中转）**：N1 上的 mosquitto（1883 端口），局域网内转发
+2. **MQTT Broker（消息中转）**：局域网内任意设备上的 mosquitto（1883 端口），转发数据
 3. **StackChan 端（显示）**：固件新增 `AppHwinfo`（LVGL UI），订阅 `hwinfo/data`，把 JSON 渲染成 320x240 的深色卡片式仪表盘
 
 **为什么不用 TFT_eSPI 直连？** 因为数据源在 PC（HWiNFO 只有 Windows 版），中间必须有个消息总线。MQTT 是最薄的一层，还能顺带把小米温湿度计、智能插座功耗等数据一起汇总，未来接 Home Assistant 也是现成的。
@@ -64,12 +64,12 @@ stackchan-hwinfo-monitor/
 3. 修改 `hwinfo_mqtt_bridge.py` 里的 broker 地址，然后运行：
 
 ```bash
-python pc-bridge/hwinfo_mqtt_bridge.py --broker 192.168.68.160 --interval 3
+python pc-bridge/hwinfo_mqtt_bridge.py --broker 192.168.1.100 --interval 3
 ```
 
 **注意：HWiNFO 必须在运行中**，否则共享内存不存在，脚本会静默等待。
 
-### 2. MQTT Broker（N1 / 任意 Linux）
+### 2. MQTT Broker（任意 Linux / NAS）
 
 ```bash
 sudo apt install mosquitto

@@ -28,7 +28,7 @@ using namespace stackchan;
 using namespace smooth_ui_toolkit::lvgl_cpp;
 
 // ------- config -------
-static constexpr const char* MQTT_HOST  = "192.168.68.160";
+static constexpr const char* MQTT_HOST  = "192.168.1.100";  // ⚠️ 改为你的 broker IP
 static constexpr int MQTT_PORT           = 1883;
 static constexpr const char* MQTT_CLIENT = "stackchan-hwinfo";
 static constexpr const char* SUB_TOPIC   = "hwinfo/data";

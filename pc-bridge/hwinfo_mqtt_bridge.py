@@ -1,12 +1,12 @@
 ﻿#!/usr/bin/env python3
 """
-hwinfo_mqtt_bridge.py — 读 HWiNFO 共享内存(SM2)，推送 PC 硬件数据到 N1 MQTT
+hwinfo_mqtt_bridge.py — 读 HWiNFO 共享内存(SM2)，推送 PC 硬件数据到 MQTT broker
 
 数据源: HWiNFO 8.50+ 的 Shared Memory v2 (Global\\HWiNFO_SENS_SM2)
 要求: HWiNFO64 正在运行且设置中启用共享内存 (SensorsSM=1)
 
 用法:
-  python hwinfo_mqtt_bridge.py [--broker 192.168.68.160] [--interval 3]
+  python hwinfo_mqtt_bridge.py [--broker 192.168.1.100] [--interval 3]
 """
 import argparse
 import json
@@ -17,7 +17,8 @@ import sys
 import time
 
 # 计划任务直接调 pythonw 时无 PYTHONPATH — 手动注入 venv site-packages
-_PP = r"C:/Users/Yellow/hwinfo-venv/Lib/site-packages"
+# ⚠️ 部署前请修改为你的实际路径，或改用 pip install 到系统 Python
+_PP = r"C:/path/to/your/venv/Lib/site-packages"
 if _PP not in sys.path:
     sys.path.insert(0, _PP)
 
@@ -183,7 +184,7 @@ def extract_values(readings):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--broker", default="192.168.68.160")
+    ap.add_argument("--broker", default="192.168.1.100", help="MQTT broker IP (默认占位, 请改为你的 broker)")
     ap.add_argument("--port", type=int, default=1883)
     ap.add_argument("--interval", type=float, default=3.0)
     ap.add_argument("--debug", action="store_true")
